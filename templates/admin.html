@@ -20,11 +20,22 @@
         <div class="logo">🛡️ BankGuard</div>
 
         <nav class="nav">
-            <a href="#" class="active">Admin Overview</a>
-            <a href="#monitoring">Transaction Monitoring</a>
-            <a href="#alerts">Security Alerts</a>
-            <a href="#customers">Customers</a>
-        </nav>
+
+    <a href="{{ url_for('customer') }}">
+        Customer Dashboard
+    </a>
+
+    <a href="{{ url_for('admin') }}" class="active">
+        Admin Dashboard
+    </a>
+
+    <a href="#monitoring">Transaction Monitoring</a>
+
+    <a href="#alerts">Security Alerts</a>
+
+    <a href="#customers">Customers</a>
+
+</nav>
 
     </aside>
 
