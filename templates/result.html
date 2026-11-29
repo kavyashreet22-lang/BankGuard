@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BankGuard | Transaction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="main">
+
+    <div class="section">
+
+        <h1>Transaction Analysis</h1>
+
+        <h2>{{ message }}</h2>
+
+        <br>
+
+        <p>Customer: {{ transaction.customer }}</p>
+        <p>Account: {{ transaction.account }}</p>
+        <p>Amount: ₹{{ transaction.amount }}</p>
+        <p>Type: {{ transaction.type }}</p>
+
+        <br>
+
+        {% if transaction.status == "Flagged" %}
+            <p class="red">⚠ Suspicious transaction flagged for review.</p>
+        {% else %}
+            <p class="green">✓ Transaction passed the initial rule check.</p>
+        {% endif %}
+
+        <br>
+
+        <a href="/customer">Back to Customer Dashboard</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
