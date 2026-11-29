@@ -14,8 +14,30 @@ def home():
 # Customer page
 @app.route("/customer")
 def customer():
-    return render_template("customer.html")
 
+    connection = get_db_connection()
+
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute("""
+                SELECT
+                    COUNT(*) AS total,
+                    SUM(status = 'Normal') AS normal_count,
+                    SUM(status = 'Flagged') AS flagged_count
+                FROM transactions
+            """)
+
+            stats = cursor.fetchone()
+
+    finally:
+        connection.close()
+
+    return render_template(
+        "customer.html",
+        total_transactions=stats["total"] or 0,
+        normal_transactions=stats["normal_count"] or 0,
+        flagged_transactions=stats["flagged_count"] or 0
+    )
 
 # Admin dashboard with transaction search
 @app.route("/admin")
