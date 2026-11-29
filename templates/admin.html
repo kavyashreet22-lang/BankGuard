@@ -17,7 +17,7 @@
     <!-- Sidebar -->
     <aside class="sidebar">
 
-        <div class="logo">🛡 BankGuard</div>
+        <div class="logo">🛡️ BankGuard</div>
 
         <nav class="nav">
             <a href="#" class="active">Admin Overview</a>
@@ -43,7 +43,7 @@
             </div>
 
             <div class="profile">
-                🛡 Administrator
+                🛡️ Administrator
             </div>
 
         </div>
@@ -88,6 +88,28 @@
 
             <h2>Transaction Monitoring</h2>
 
+            <!-- Transaction Search -->
+            <form method="GET" action="{{ url_for('admin') }}">
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search customer name or account number..."
+                    value="{{ search_term }}"
+                >
+
+                <button type="submit">Search</button>
+
+                <a href="{{ url_for('admin') }}">Clear</a>
+
+            </form>
+
+            {% if search_term %}
+                <p class="subtitle">
+                    Search results for: {{ search_term }}
+                </p>
+            {% endif %}
+
             <table>
 
                 <tr>
@@ -106,7 +128,7 @@
 
                     <td>{{ t.account }}</td>
 
-                    <td>{{ t.type }}</td>
+                    <td>{{ t.transaction_type }}</td>
 
                     <td>₹{{ t.amount }}</td>
 
@@ -134,7 +156,7 @@
 
                 <tr>
                     <td colspan="5">
-                        No transactions submitted yet.
+                        No matching transactions found.
                     </td>
                 </tr>
 
@@ -167,7 +189,7 @@
             {% else %}
 
                 <p class="subtitle">
-                    No flagged transactions yet.
+                    No flagged transactions found.
                 </p>
 
             {% endfor %}

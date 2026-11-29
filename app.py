@@ -5,33 +5,57 @@ from db import get_db_connection
 app = Flask(__name__)
 
 
+# Home page
 @app.route("/")
 def home():
     return redirect(url_for("customer"))
 
 
+# Customer page
 @app.route("/customer")
 def customer():
     return render_template("customer.html")
 
 
+# Admin dashboard with transaction search
 @app.route("/admin")
 def admin():
+
+    search_term = request.args.get("search", "").strip()
 
     connection = get_db_connection()
 
     try:
         with connection.cursor() as cursor:
 
-            cursor.execute("""
-                SELECT id, customer, account, amount,
-                       transaction_type, status, created_at
-                FROM transactions
-                ORDER BY id DESC
-            """)
+            # Search transactions by customer or account number
+            if search_term:
+
+                cursor.execute("""
+                    SELECT id, customer, account, amount,
+                           transaction_type, status, created_at
+                    FROM transactions
+                    WHERE customer LIKE %s
+                       OR account LIKE %s
+                    ORDER BY id DESC
+                """, (
+                    f"%{search_term}%",
+                    f"%{search_term}%"
+                ))
+
+            else:
+
+                # Display all transactions
+                cursor.execute("""
+                    SELECT id, customer, account, amount,
+                           transaction_type, status, created_at
+                    FROM transactions
+                    ORDER BY id DESC
+                """)
 
             transactions = cursor.fetchall()
 
+            # Dashboard statistics
             cursor.execute("""
                 SELECT
                     COUNT(*) AS total,
@@ -55,10 +79,12 @@ def admin():
         total_transactions=total_transactions,
         normal_transactions=normal_transactions,
         flagged_transactions=flagged_transactions,
-        pending_reviews=flagged_transactions
+        pending_reviews=flagged_transactions,
+        search_term=search_term
     )
 
 
+# Check and save customer transaction
 @app.route("/check", methods=["POST"])
 def check_transaction():
 
@@ -67,6 +93,7 @@ def check_transaction():
     amount = float(request.form["amount"])
     transaction_type = request.form["type"]
 
+    # Simple transaction monitoring rule
     if amount > 10000:
         status = "Flagged"
         message = "Suspicious transaction detected!"
@@ -82,10 +109,12 @@ def check_transaction():
         "status": status
     }
 
+    # Save transaction in MySQL
     connection = get_db_connection()
 
     try:
         with connection.cursor() as cursor:
+
             cursor.execute("""
                 INSERT INTO transactions
                 (customer, account, amount, transaction_type, status)
