@@ -1,11 +1,17 @@
+
 from db import get_server_connection
 
 connection = get_server_connection()
 
 try:
     with connection.cursor() as cursor:
-        cursor.execute("CREATE DATABASE IF NOT EXISTS bankguard")
 
+        # Create BankGuard database
+        cursor.execute("""
+            CREATE DATABASE IF NOT EXISTS bankguard
+        """)
+
+        # Create transactions table
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS bankguard.transactions (
                 id INT AUTO_INCREMENT PRIMARY KEY,
@@ -18,8 +24,22 @@ try:
             )
         """)
 
+        # Create users table for login authentication
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS bankguard.users (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                username VARCHAR(100) NOT NULL UNIQUE,
+                password_hash VARCHAR(255) NOT NULL,
+                role ENUM('customer', 'admin') NOT NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        """)
+
     connection.commit()
-    print("BankGuard database and table created successfully!")
+
+    print("BankGuard database created successfully!")
+    print("Transactions table ready!")
+    print("Users table ready!")
 
 finally:
     connection.close()
