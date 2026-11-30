@@ -5,9 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BankGuard Admin Dashboard</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
@@ -21,229 +19,155 @@
 
         <nav class="nav">
 
-    <a href="{{ url_for('customer') }}">
-        Customer Dashboard
-    </a>
+            <a href="{{ url_for('admin') }}" class="active">
+                📊 Admin Dashboard
+            </a>
 
-    <a href="{{ url_for('admin') }}" class="active">
-        Admin Dashboard
-    </a>
+            <a href="#monitoring">💳 Transaction Monitoring</a>
+            <a href="#alerts">🛡️ Security Alerts</a>
+            <a href="#customers">👥 Customers</a>
 
-    <a href="#monitoring">Transaction Monitoring</a>
+            <a href="{{ url_for('logout') }}">🚪 Logout</a>
 
-    <a href="#alerts">Security Alerts</a>
-
-    <a href="#customers">Customers</a>
-
-</nav>
+        </nav>
 
     </aside>
-
 
     <!-- Main Dashboard -->
     <main class="main">
 
         <!-- Header -->
         <div class="topbar">
-
             <div>
                 <h1>Admin Dashboard</h1>
-                <p class="subtitle">
-                    Banking security and monitoring
-                </p>
+                <p class="subtitle">Banking security and monitoring</p>
             </div>
 
             <div class="profile">
                 🛡️ Administrator
             </div>
-
         </div>
-
 
         <!-- Dashboard Statistics -->
         <div class="cards">
 
             <div class="card">
                 <h3>Total Transactions</h3>
-                <div class="number blue">
-                    {{ total_transactions }}
-                </div>
+                <div class="number blue">{{ total_transactions }}</div>
             </div>
 
             <div class="card">
                 <h3>Normal Transactions</h3>
-                <div class="number green">
-                    {{ normal_transactions }}
-                </div>
+                <div class="number green">{{ normal_transactions }}</div>
             </div>
 
             <div class="card">
                 <h3>Flagged Transactions</h3>
-                <div class="number red">
-                    {{ flagged_transactions }}
-                </div>
+                <div class="number red">{{ flagged_transactions }}</div>
             </div>
 
             <div class="card">
                 <h3>Pending Reviews</h3>
-                <div class="number red">
-                    {{ pending_reviews }}
-                </div>
+                <div class="number orange">{{ pending_reviews }}</div>
             </div>
 
         </div>
 
-
         <!-- Transaction Monitoring -->
-        <div class="section" id="monitoring">
+        <section class="section" id="monitoring">
 
             <h2>Transaction Monitoring</h2>
 
-            <!-- Transaction Search -->
             <form method="GET" action="{{ url_for('admin') }}">
-
                 <input
                     type="text"
                     name="search"
-                    placeholder="Search customer name or account number..."
+                    placeholder="Search transactions..."
                     value="{{ search_term }}"
                 >
 
                 <button type="submit">Search</button>
 
                 <a href="{{ url_for('admin') }}">Clear</a>
-
             </form>
 
-            {% if search_term %}
-                <p class="subtitle">
-                    Search results for: {{ search_term }}
-                </p>
-            {% endif %}
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Customer</th>
+                            <th>Amount</th>
+                            <th>Transaction Type</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
 
-            <table>
-
-                <tr>
-                    <th>Customer</th>
-                    <th>Account</th>
-                    <th>Transaction</th>
-                    <th>Amount</th>
-                    <th>Status</th>
-                </tr>
-
-                {% for t in transactions %}
-
-                <tr>
-
-                    <td>{{ t.customer }}</td>
-
-                    <td>{{ t.account }}</td>
-
-                    <td>{{ t.transaction_type }}</td>
-
-                    <td>₹{{ t.amount }}</td>
-
-                    <td>
-
-                        {% if t.status == "Flagged" %}
-
-                            <span class="status flagged">
-                                Flagged
-                            </span>
+                    <tbody>
+                        {% for transaction in transactions %}
+                        <tr>
+                            <td>{{ transaction.id }}</td>
+                            <td>{{ transaction.customer }}</td>
+                            <td>₹{{ transaction.amount }}</td>
+                            <td>{{ transaction.transaction_type }}</td>
+                            <td>
+                                <span class="status {{ transaction.status|lower }}">
+                                    {{ transaction.status }}
+                                </span>
+                            </td>
+                            <td>{{ transaction.created_at }}</td>
+                        </tr>
 
                         {% else %}
+                        <tr>
+                            <td colspan="6">No transactions found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
 
-                            <span class="status normal">
-                                Normal
-                            </span>
+                </table>
+            </div>
 
-                        {% endif %}
-
-                    </td>
-
-                </tr>
-
-                {% else %}
-
-                <tr>
-                    <td colspan="5">
-                        No matching transactions found.
-                    </td>
-                </tr>
-
-                {% endfor %}
-
-            </table>
-
-        </div>
-
+        </section>
 
         <!-- Security Alerts -->
-        <div class="section" id="alerts">
+        <section class="section" id="alerts">
 
             <h2>Security Alerts</h2>
 
-            {% for t in transactions %}
-
-                {% if t.status == "Flagged" %}
-
-                    <p class="red">
-                        ⚠ High-value transaction detected
-                    </p>
-
-                    <p class="subtitle">
-                        {{ t.customer }} — ₹{{ t.amount }}
-                    </p>
-
+            {% for transaction in transactions %}
+                {% if transaction.status == 'Flagged' %}
+                    <div class="card">
+                        <h3>⚠️ Suspicious Transaction</h3>
+                        <p>
+                            Transaction ID: {{ transaction.id }}
+                        </p>
+                        <p>
+                            Customer: {{ transaction.customer }}
+                        </p>
+                        <p>
+                            Amount: ₹{{ transaction.amount }}
+                        </p>
+                    </div>
                 {% endif %}
-
             {% else %}
-
-                <p class="subtitle">
-                    No flagged transactions found.
-                </p>
-
+                <p>No transaction records available.</p>
             {% endfor %}
 
-        </div>
+        </section>
 
-
-        <!-- Customer Monitoring -->
-        <div class="section" id="customers">
+        <!-- Customers -->
+        <section class="section" id="customers">
 
             <h2>Customer Monitoring</h2>
 
-            <p class="subtitle">
-                Customer activity from submitted transactions.
+            <p>
+                Monitor customer transactions and review flagged activities
+                from this dashboard.
             </p>
 
-            <table>
-
-                <tr>
-                    <th>Customer</th>
-                    <th>Account</th>
-                </tr>
-
-                {% for t in transactions %}
-
-                <tr>
-                    <td>{{ t.customer }}</td>
-                    <td>{{ t.account }}</td>
-                </tr>
-
-                {% else %}
-
-                <tr>
-                    <td colspan="2">
-                        No customer activity available.
-                    </td>
-                </tr>
-
-                {% endfor %}
-
-            </table>
-
-        </div>
+        </section>
 
     </main>
 

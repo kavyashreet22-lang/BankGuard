@@ -14,24 +14,23 @@
 
     <aside class="sidebar">
         <div class="logo">🛡 BankGuard</div>
-
-        <nav class="nav">
+    <nav class="nav">
 
     <a href="{{ url_for('customer') }}" class="active">
-        Customer Dashboard
+        📊 Customer Dashboard
     </a>
 
-    <a href="{{ url_for('admin') }}">
-        Admin Dashboard
+    <a href="#transaction">
+        💳 New Transaction
     </a>
 
-    <a href="#transaction">New Transaction</a>
+    <a href="#history">
+        📜 Transaction History
+    </a>
 
-    <a href="#history">Transaction History</a>
-
-    <a href="#">Notifications</a>
-
-    <a href="#">Settings</a>
+    <a href="{{ url_for('logout') }}">
+        🚪 Logout
+    </a>
 
 </nav>
     </aside>

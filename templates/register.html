@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BankGuard | Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="auth-page">
+    <div class="auth-card">
+
+        <div class="auth-icon">🛡️</div>
+        <div class="auth-logo">BankGuard</div>
+
+        <h2>Create Account</h2>
+        <p class="auth-subtitle">
+            Register for your secure customer account
+        </p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="auth-message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <label>Choose Username</label>
+            <input
+                type="text"
+                name="username"
+                placeholder="Create a username"
+                required
+                minlength="3"
+                maxlength="100"
+                autocomplete="username"
+            >
+
+            <label>Create Password</label>
+            <input
+                type="password"
+                name="password"
+                placeholder="Minimum 8 characters"
+                required
+                minlength="8"
+                autocomplete="new-password"
+            >
+
+            <button type="submit">Create Account →</button>
+
+        </form>
+
+        <div class="auth-footer">
+            Already registered?
+            <a href="{{ url_for('login') }}">Sign In</a>
+        </div>
+
+        <div class="auth-footer">
+            <small>🔒 Your password is securely hashed</small>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

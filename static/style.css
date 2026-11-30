@@ -187,3 +187,114 @@ th {
         overflow-x: auto;
     }
 }
+/* BANKGUARD LOGIN AND REGISTER */
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background:
+        radial-gradient(circle at top left, #172b4d 0, transparent 40%),
+        radial-gradient(circle at bottom right, #10264a 0, transparent 40%),
+        #080d19;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    background: #111c30;
+    border: 1px solid #263650;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+
+.auth-logo {
+    text-align: center;
+    color: #60a5fa;
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.auth-icon {
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.auth-card h2 {
+    text-align: center;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.auth-subtitle {
+    text-align: center;
+    color: #94a3b8;
+    margin-bottom: 28px;
+    font-size: 14px;
+}
+
+.auth-card label {
+    display: block;
+    color: #cbd5e1;
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+.auth-card input {
+    margin: 9px 0 5px;
+    padding: 14px;
+    border: 1px solid #334155;
+    border-radius: 9px;
+}
+
+.auth-card input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+}
+
+.auth-card button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 15px;
+    border-radius: 9px;
+    font-size: 15px;
+}
+
+.auth-footer {
+    text-align: center;
+    color: #94a3b8;
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+.auth-footer a {
+    color: #60a5fa;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+.auth-message {
+    background: #172b4d;
+    border: 1px solid #31558a;
+    color: #bfdbfe;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 28px 22px;
+    }
+}

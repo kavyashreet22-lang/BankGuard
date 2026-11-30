@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BankGuard | Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="auth-page">
+    <div class="auth-card">
+
+        <div class="auth-icon">🛡️</div>
+        <div class="auth-logo">BankGuard</div>
+
+        <h2>Welcome Back</h2>
+        <p class="auth-subtitle">
+            Secure access to your banking dashboard
+        </p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="auth-message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <label>Username</label>
+            <input
+                type="text"
+                name="username"
+                placeholder="Enter your username"
+                required
+                autocomplete="username"
+            >
+
+            <label>Password</label>
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter your password"
+                required
+                autocomplete="current-password"
+            >
+
+            <button type="submit">Sign In →</button>
+
+        </form>
+
+        <div class="auth-footer">
+            New customer?
+            <a href="{{ url_for('register') }}">Create an account</a>
+        </div>
+
+        <div class="auth-footer">
+            <small>🔒 BankGuard Secure Banking Portal</small>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
