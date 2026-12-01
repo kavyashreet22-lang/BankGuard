@@ -1,146 +1,155 @@
-\# BankGuard – Cloud-Based Banking Transaction Monitoring System
+# BankGuard – Cloud-Based Banking Transaction Monitoring System
 
+## Project Overview
 
+BankGuard is a cloud-hosted banking transaction monitoring web application developed using Python Flask and MySQL.
 
-\## Project Overview
+The application allows customers to register, log in, and submit transactions. It automatically classifies transactions based on a predefined amount threshold. Administrators can monitor transactions, identify flagged transactions, view customer information, and review security alerts.
 
-BankGuard is a cloud-based banking transaction monitoring prototype developed using Python Flask and AWS services. It monitors simulated banking transactions and identifies high-value transactions using a simple rule-based approach.
+The application is deployed on Amazon Web Services (AWS), using multiple EC2 instances behind an Application Load Balancer to demonstrate application-layer high availability.
 
+## Project Objectives
 
+- Develop a simple banking transaction monitoring application.
+- Implement customer and administrator authentication.
+- Monitor transactions and identify potentially suspicious amounts.
+- Deploy the application using AWS cloud infrastructure.
+- Demonstrate application-layer high availability using multiple EC2 instances.
+- Secure database storage using AWS KMS encryption.
+- Monitor application performance and collect logs using Amazon CloudWatch.
 
-\## Features
+## Technologies Used
 
-\- Customer transaction submission
+### Programming and Application
+- Python
+- Flask
+- HTML
+- CSS
+- PyMySQL
+- Gunicorn
 
-\- Automatic transaction status checking
+### Database
+- Amazon RDS
+- MySQL
 
-\- High-value transaction flagging
+### AWS Services
+- Amazon EC2
+- Amazon VPC
+- Application Load Balancer (ALB)
+- Amazon RDS
+- AWS Key Management Service (KMS)
+- Amazon CloudWatch
+- AWS Identity and Access Management (IAM)
+- Internet Gateway
+- Security Groups
 
-\- Admin dashboard
+### Version Control
+- Git
+- GitHub
 
-\- Transaction search by customer name or account number
+## Application Features
 
-\- Transaction history stored in MySQL
+### Customer Module
+- Customer registration.
+- Secure login and logout.
+- Customer dashboard.
+- Transaction submission.
+- Transaction status display.
+- View transaction information.
 
-\- Security alerts for flagged transactions
+### Administrator Module
+- Administrator login.
+- Admin dashboard.
+- Monitor all transactions.
+- Search transactions.
+- View flagged transactions.
+- View customer information.
+- Review security alerts.
+- View transaction statistics.
 
+### Transaction Monitoring
 
+BankGuard uses a predefined transaction amount threshold:
 
-\## Transaction Monitoring Rule
+- Transactions up to ₹10,000 are classified as Normal.
+- Transactions above ₹10,000 are classified as Flagged.
 
-\- Amount less than or equal to ₹10,000: Normal
+This is a demonstration rule for the academic project and is not a real banking fraud detection system.
 
-\- Amount greater than ₹10,000: Flagged
+## AWS Cloud Architecture
 
+The application is deployed in the AWS Mumbai Region (ap-south-1).
 
+### 1. Amazon VPC
+A dedicated VPC named `BankGuard-VPC` was created to provide network isolation.
 
-\*This is an educational rule-based prototype, not a production fraud detection system.\*
+The VPC contains four subnets:
 
+- BankGuard-Public-A – ap-south-1a
+- BankGuard-Public-B – ap-south-1b
+- BankGuard-Private-A – ap-south-1a
+- BankGuard-Private-B – ap-south-1b
 
+An Internet Gateway provides internet connectivity to the public subnets.
 
-\## Technologies Used
+### 2. Amazon EC2
 
+Two Amazon Linux 2023 EC2 instances host the BankGuard application:
 
+- BankGuard-EC2-A – ap-south-1a
+- BankGuard-EC2-B – ap-south-1b
 
-\### Application
+Both instances run the Flask application using Gunicorn and systemd.
 
-\- Python
+### 3. Application Load Balancer
 
-\- Flask
+An internet-facing Application Load Balancer distributes incoming HTTP requests across the two EC2 instances.
 
-\- HTML
+The target group uses the `/login` health check endpoint to monitor application availability.
 
-\- CSS
+This provides application-layer redundancy across two Availability Zones.
 
-\- Gunicorn
+### 4. Amazon RDS
 
+Amazon RDS for MySQL is used to store application data.
 
+Database details:
+- DB identifier: `bankguard-db1`
+- Engine: MySQL
+- Database: `bankguard`
+- Storage: 20 GiB
+- Public access: Disabled
 
-\### AWS Cloud Services
+The RDS database is configured in a private network and accepts database connections through the configured EC2 security group.
 
-\- Amazon EC2 – Application hosting
+**Note:** The current RDS deployment uses a single Availability Zone. Therefore, the application layer demonstrates high availability, but the complete application and database architecture is not fully multi-AZ highly available.
 
-\- Amazon RDS (MySQL) – Database storage
+### 5. AWS KMS Encryption
 
-\- Amazon VPC – Network isolation
+Amazon RDS storage encryption is enabled using the AWS-managed KMS key:
 
-\- Public and private subnets
+`aws/rds`
 
-\- Internet Gateway
+This protects the database storage through encryption at rest.
 
-\- Security Groups
+### 6. Amazon CloudWatch Monitoring and Logging
 
-\- AWS KMS encryption
+Amazon CloudWatch is configured to monitor both EC2 instances and collect BankGuard logs.
 
+#### EC2 CPU Monitoring
 
+Two CloudWatch CPU alarms were created:
 
-\### Development Tools
+- `BankGuard-EC2-A-CPU-High`
+- `BankGuard-EC2-B-CPU-High`
 
-\- Git
+Monitoring configuration:
+- Metric: CPUUtilization
+- Statistic: Average
+- Period: 5 minutes
+- Threshold: Greater than 80%
+- Evaluation: 1 datapoint
 
-\- GitHub
+#### Application Logs
 
-\- Visual Studio Code
-
-\- Windows PowerShell
-
-
-
-\## AWS Architecture
-
-
-
-1\. Customer accesses the BankGuard application.
-
-2\. Flask application runs on Amazon EC2.
-
-3\. Gunicorn serves the Flask application.
-
-4\. Application connects to private Amazon RDS MySQL.
-
-5\. Transactions are stored in the database.
-
-6\. Admin dashboard retrieves and displays transaction information.
-
-
-
-\## Database
-
-Database name: `bankguard`
-
-
-
-Table: `transactions`
-
-
-
-Main fields:
-
-\- id
-
-\- customer
-
-\- account
-
-\- amount
-
-\- transaction\_type
-
-\- status
-
-\- created\_at
-
-
-
-\## Security Configuration
-
-\- RDS database is configured without public access.
-
-\- Database access is restricted using security groups.
-
-\- Database credentials are stored in a protected environment file on EC2.
-
-\- Application runs through Gunicorn and systemd.
-
-\- SSH access is restricted
-
+CloudWatch collects
